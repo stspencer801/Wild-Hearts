@@ -229,6 +229,8 @@
     background:#fff; border:none; color:var(--logo-brown); font-size:1.1rem; cursor:pointer;
     display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,0.25);
   }
+  .tile .tile-head{ display:flex; align-items:center; gap:0.6rem; }
+  .tile .tile-name{ font-family:'Nunito',sans-serif; font-weight:900; font-size:1.15rem; letter-spacing:0.02em; color:var(--logo-brown); }
   .tile h3{ font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; color:var(--logo-brown); }
   .tile p{ margin:0; font-size:0.86rem; color:var(--ink-soft); }
 
@@ -389,8 +391,8 @@
   <div class="wrap">
     <div class="tiles">
       <button class="tile" onclick="openProductLightbox('blackice')"><span class="icon-chip" style="background:var(--blush);"></span><span class="tile-photo photo-blackice" role="img" aria-label="Black Ice hoodie, front and back"></span></button>
-      <button class="tile" onclick="openProductLightbox('diamonds')"><span class="icon-chip" style="background:var(--yellow);"></span><span class="tile-photo photo-diamonds" role="img" aria-label="Diamonds rhinestone tee"></span></button>
-      <button class="tile" onclick="openProductLightbox('jersey')"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-photo photo-jersey" role="img" aria-label="Black Diamond Athletics baseball jersey, front and back"></span></button>
+      <button class="tile" onclick="openProductLightbox('diamonds')"><span class="tile-head"><span class="icon-chip" style="background:var(--yellow);"></span><span class="tile-name">Diamond Faded</span></span><span class="tile-photo photo-diamonds" role="img" aria-label="Diamonds rhinestone tee"></span></button>
+      <button class="tile" onclick="openProductLightbox('jersey')"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Comp Design</span></span><span class="tile-photo photo-jersey" role="img" aria-label="Black Diamond Athletics baseball jersey, front and back"></span></button>
     </div>
   </div>
 
