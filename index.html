@@ -476,7 +476,7 @@
     <div class="tiles">
       <button class="tile" data-shop onclick="openProduct('blackice')" aria-label="Shop the Black Ice design"><span class="tile-head"><span class="icon-chip" style="background:var(--blush);"></span><span class="tile-name">Black Ice</span></span><span class="tile-photo photo-blackice" role="img" aria-label="Black Ice hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
       <button class="tile" data-shop onclick="openProduct('diamonds')" aria-label="Shop the Diamond Faded design"><span class="tile-head"><span class="icon-chip" style="background:var(--yellow);"></span><span class="tile-name">Diamond Faded</span></span><span class="tile-photo photo-diamonds" role="img" aria-label="Diamonds rhinestone tee"></span><span class="shop-hint">Shop this design &#8594;</span></button>
-      <button class="tile" onclick="openProductLightbox('jersey')"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Comp Design</span></span><span class="tile-photo photo-jersey" role="img" aria-label="Black Diamond Athletics baseball jersey, front and back"></span></button>
+      <button class="tile" data-shop onclick="openProduct('jersey')" aria-label="Shop the Comp Design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Comp Design</span></span><span class="tile-photo photo-jersey" role="img" aria-label="Black Diamond Athletics baseball jersey, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
     </div>
   </div>
 
@@ -1108,7 +1108,9 @@
       prices: { short: null, long: null, sweat: null, hoodie: null, zip: null, jersey: null } },
     diamonds: { name: 'Diamond Faded', img: 'diamonds',
       // Not offered on the Sports Jersey, so jersey is left out.
-      prices: { short: 45, long: 50, sweat: 60, hoodie: 70, zip: 80 } }
+      prices: { short: 45, long: 50, sweat: 60, hoodie: 70, zip: 80 } },
+    jersey: { name: 'Comp Design', img: 'jersey',
+      prices: { short: 45, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 60 } }
   };
   var SHOP_COLORS = [ {id:'black', name:'Black', hex:'#09030A'}, {id:'white', name:'White', hex:'#FFFFFF'}, {id:'royal', name:'Royal Blue', hex:'#2E5FD3'} ];
   var SHOP_ITEMS = [
