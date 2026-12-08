@@ -188,6 +188,8 @@
   .hero h1{ font-family:'Brushwell','Caveat Brush',cursive; font-weight:400; letter-spacing:0.01em; font-size:clamp(3.6rem,8vw,5.8rem); line-height:1.3; margin:0.2rem 0 1.3rem; }
   .hero h1 em{ font-style:normal; color:var(--logo-brown); }
   .hero p.lede{ font-size:1.12rem; color:var(--ink-soft); max-width:46ch; margin:0 auto 1.8rem; }
+  .hero p.hero-tagline{ font-size:1.56rem; margin-top:1.4rem; margin-bottom:2.9rem; }
+  .hero p.hero-tagline strong{ font-weight:900; }
   .hero-cta{ display:flex; flex-wrap:wrap; justify-content:center; gap:0.9rem; margin-bottom:1.8rem; }
 
   /* ---------- category tiles ---------- */
@@ -397,12 +399,10 @@
         <div class="hero-logo" role="img" aria-label="Wild Hearts logo"></div>
       </div>
       <div class="hero-text-col" id="hero-text-col">
-        <h1>Bold hearts.<br>Untamed.<br><em>Sparkly</em> . . .</h1>
-        <p class="lede"><strong>Wild Hearts</strong> is made for those who were never meant to blend in. We create bold, fun, and unexpected designs with a little sparkle, a little edge and a whole lot of personality.</p>
-        <p class="lede">From cheer and game day to country and everyday style, everything we create is about showing up as YOU.</p>
-        <p class="lede"><strong>Bold, Creative and Completely Untamed.</strong></p>
+        <h1 class="sr-only">Wild Hearts</h1>
+        <p class="lede hero-tagline"><strong>Bold, Creative and Completely Untamed.</strong></p>
         <div class="hero-cta">
-          <span class="btn btn-heart" style="cursor:default;pointer-events:none;">Black Diamond Designs</span>
+          <span class="btn btn-heart" style="cursor:default;pointer-events:none;">Black Diamond Apparel</span>
         </div>
       </div>
     </div>
