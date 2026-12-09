@@ -321,9 +321,15 @@
   .cart-line .qty button{ width:30px; height:30px; font-size:0.95rem; }
   .cart-line .qty output{ min-width:24px; font-size:0.85rem; }
   .cart-remove{ background:none; border:none; font:inherit; font-size:0.78rem; font-weight:700; color:var(--accent-deep); cursor:pointer; text-decoration:underline; }
-  .cart-foot{ padding:1.2rem 1.4rem 1.5rem; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:0.7rem; }
+  .cart-foot{ padding:1rem 1.4rem 1.3rem; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:0.6rem; }
   .cart-total{ display:flex; justify-content:space-between; font-weight:900; font-size:1.05rem; color:var(--logo-brown); }
   .cart-foot .btn{ width:100%; }
+  .cart-fields{ display:flex; flex-direction:column; gap:0.25rem; }
+  .cart-fields label{ font-weight:800; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--logo-brown); margin-top:0.35rem; }
+  .cart-fields input{ font:inherit; font-size:0.95rem; padding:0.6em 0.8em; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--surface); color:var(--ink); }
+  .cart-fields input:focus{ outline:none; border-color:var(--accent); }
+  .cart-fields input[aria-invalid="true"]{ border-color:#C2334D; }
+  .cart-error{ min-height:1.2em; font-size:0.82rem; font-weight:700; color:#C2334D; }
   .cart-foot p{ margin:0; font-size:0.8rem; color:var(--ink-soft); text-align:center; }
 
   /* ---------- section heading ---------- */
@@ -752,6 +758,15 @@
   <ul class="cart-list" id="cart-list"></ul>
   <div class="cart-foot">
     <div class="cart-total"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+    <div class="cart-fields">
+      <label for="co-name">Full name</label>
+      <input id="co-name" type="text" autocomplete="name" required>
+      <label for="co-phone">Phone number</label>
+      <input id="co-phone" type="tel" autocomplete="tel" required>
+      <label for="co-email">Email address</label>
+      <input id="co-email" type="email" autocomplete="email" required>
+      <div class="cart-error" id="cart-error" role="alert"></div>
+    </div>
     <button class="btn btn-heart" type="button" id="cart-checkout" onclick="cartCheckout()">Send Order to Wild Hearts</button>
     <p>This emails your order to April at april@wildhearts.me. She will confirm details and payment.</p>
   </div>
@@ -1259,10 +1274,28 @@
   function openCart(){ document.getElementById('cart').classList.add('open'); document.getElementById('cart').setAttribute('aria-hidden','false'); document.getElementById('cart-overlay').classList.add('open'); }
   function closeCart(){ document.getElementById('cart').classList.remove('open'); document.getElementById('cart').setAttribute('aria-hidden','true'); document.getElementById('cart-overlay').classList.remove('open'); }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCart(); });
+  var CO_FIELDS = ['co-name','co-phone','co-email'];
+  try { var saved = JSON.parse(localStorage.getItem('wh-contact') || '{}'); CO_FIELDS.forEach(function(id){ if (saved[id]) document.getElementById(id).value = saved[id]; }); } catch(e){}
+  CO_FIELDS.forEach(function(id){ document.getElementById(id).addEventListener('input', function(){ this.removeAttribute('aria-invalid'); document.getElementById('cart-error').textContent = ''; }); });
   function cartCheckout(){
     if (!cart.length) return;
+    var name = document.getElementById('co-name').value.trim();
+    var phone = document.getElementById('co-phone').value.trim();
+    var email = document.getElementById('co-email').value.trim();
+    var bad = [];
+    if (!name) bad.push(['co-name','your full name']);
+    if (phone.replace(/\D/g,'').length < 10) bad.push(['co-phone','a phone number']);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.push(['co-email','a valid email address']);
+    CO_FIELDS.forEach(function(id){ document.getElementById(id).removeAttribute('aria-invalid'); });
+    if (bad.length){
+      bad.forEach(function(b){ document.getElementById(b[0]).setAttribute('aria-invalid','true'); });
+      document.getElementById('cart-error').textContent = 'Please enter ' + bad.map(function(b){ return b[1]; }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
+      document.getElementById(bad[0][0]).focus();
+      return;
+    }
+    try { localStorage.setItem('wh-contact', JSON.stringify({'co-name':name,'co-phone':phone,'co-email':email})); } catch(e){}
     var lines = cart.map(function(l){ var x = lineInfo(l); return '- ' + l.qty + ' x ' + x.d.name + ' / ' + x.itm.name + ' / ' + x.col.name + ' / ' + l.size + (x.unit == null ? '' : ' (' + money(x.unit) + ' each)'); });
-    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName:\nPhone:\nTeam / Organization:\nPersonalization (if any):\n\nThank you!';
+    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTeam / Organization:\nPersonalization (if any):\n\nThank you!';
     window.location.href = 'mailto:april@wildhearts.me?subject=' + encodeURIComponent('Wild Hearts Order') + '&body=' + encodeURIComponent(body);
   }
   renderCart();
