@@ -206,8 +206,10 @@
   .hero h1{ font-family:'Brushwell','Caveat Brush',cursive; font-weight:400; letter-spacing:0.01em; font-size:clamp(3.6rem,8vw,5.8rem); line-height:1.3; margin:0.2rem 0 1.3rem; }
   .hero h1 em{ font-style:normal; color:var(--logo-brown); }
   .hero p.lede{ font-size:1.12rem; color:var(--ink-soft); max-width:46ch; margin:0 auto 1.8rem; }
-  .hero p.hero-tagline{ font-family:'Brushwell','Caveat Brush',cursive; font-size:clamp(2.2rem,4.4vw,3.1rem); line-height:1.2; color:var(--logo-brown); max-width:none; margin-top:1.2rem; margin-bottom:2.6rem; }
+  .hero p.hero-tagline{ font-family:'Brushwell','Caveat Brush',cursive; font-size:clamp(2.2rem,4.4vw,3.1rem); line-height:1.2; color:var(--logo-brown); max-width:none; margin-top:1.2rem; margin-bottom:3.6rem; }
   .hero p.hero-tagline strong{ font-weight:400; }
+  .hero-btn{ padding:0.95em 2.8em; }
+  @media (max-width:480px){ .hero-btn{ padding:0.9em 1.6em; } }
   .hero-cta{ display:flex; flex-wrap:wrap; justify-content:center; gap:0.9rem; margin-bottom:1.8rem; }
 
   /* ---------- category tiles ---------- */
@@ -497,7 +499,7 @@
         <h1 class="sr-only">Wild Hearts</h1>
         <p class="lede hero-tagline"><strong>Bold, Creative and Completely Untamed.</strong></p>
         <div class="hero-cta">
-          <span class="btn btn-heart" style="cursor:default;pointer-events:none;">Black Diamond Apparel</span>
+          <span class="btn btn-heart hero-btn" style="cursor:default;pointer-events:none;">Black Diamond Fan Apparel</span>
         </div>
       </div>
     </div>
