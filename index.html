@@ -206,8 +206,8 @@
   .hero h1{ font-family:'Brushwell','Caveat Brush',cursive; font-weight:400; letter-spacing:0.01em; font-size:clamp(3.6rem,8vw,5.8rem); line-height:1.3; margin:0.2rem 0 1.3rem; }
   .hero h1 em{ font-style:normal; color:var(--logo-brown); }
   .hero p.lede{ font-size:1.12rem; color:var(--ink-soft); max-width:46ch; margin:0 auto 1.8rem; }
-  .hero p.hero-tagline{ font-size:1.56rem; margin-top:1.4rem; margin-bottom:2.9rem; }
-  .hero p.hero-tagline strong{ font-weight:900; }
+  .hero p.hero-tagline{ font-family:'Brushwell','Caveat Brush',cursive; font-size:clamp(2.2rem,4.4vw,3.1rem); line-height:1.2; color:var(--logo-brown); max-width:none; margin-top:1.2rem; margin-bottom:2.6rem; }
+  .hero p.hero-tagline strong{ font-weight:400; }
   .hero-cta{ display:flex; flex-wrap:wrap; justify-content:center; gap:0.9rem; margin-bottom:1.8rem; }
 
   /* ---------- category tiles ---------- */
@@ -784,8 +784,8 @@
       <input id="co-phone" type="tel" autocomplete="tel" required>
       <label for="co-email">Email address</label>
       <input id="co-email" type="email" autocomplete="email" required>
-      <label for="co-team">Team <span class="optional">(optional)</span></label>
-      <input id="co-team" type="text" autocomplete="organization">
+      <label for="co-team">Team</label>
+      <input id="co-team" type="text" autocomplete="organization" required>
       <div class="cart-error" id="cart-error" role="alert"></div>
     </div>
     <button class="btn btn-heart" type="button" id="cart-checkout" onclick="cartCheckout()">Send Order to Wild Hearts</button>
@@ -1308,6 +1308,7 @@
     if (!name) bad.push(['co-name','your full name']);
     if (phone.replace(/\D/g,'').length < 10) bad.push(['co-phone','a phone number']);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.push(['co-email','a valid email address']);
+    if (!team) bad.push(['co-team','your team']);
     CO_FIELDS.forEach(function(id){ document.getElementById(id).removeAttribute('aria-invalid'); });
     if (bad.length){
       bad.forEach(function(b){ document.getElementById(b[0]).setAttribute('aria-invalid','true'); });
@@ -1317,7 +1318,7 @@
     }
     try { localStorage.setItem('wh-contact', JSON.stringify({'co-name':name,'co-phone':phone,'co-email':email,'co-team':team})); } catch(e){}
     var lines = cart.map(function(l){ var x = lineInfo(l); return '- ' + l.qty + ' x ' + x.d.name + ' / ' + x.itm.name + ' / ' + x.col.name + ' / ' + l.size + (x.unit == null ? '' : ' (' + money(x.unit) + ' each)'); });
-    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTeam: ' + (team || '(none)') + '\nPersonalization (if any):\n\nThank you!';
+    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTeam: ' + team + '\nPersonalization (if any):\n\nThank you!';
     window.location.href = 'mailto:april@wildhearts.me?subject=' + encodeURIComponent('Wild Hearts Order') + '&body=' + encodeURIComponent(body);
   }
   renderCart();
