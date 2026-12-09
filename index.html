@@ -154,6 +154,9 @@
     position:absolute; top:-4px; right:-4px; background:var(--accent); color:var(--logo-brown); font-size:0.62rem; font-weight:800;
     width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   }
+  .cart-link{ display:inline-flex; align-items:center; gap:0.6rem; background:none; border:none; padding:0; cursor:pointer; font:inherit; }
+  .cart-link-text{ font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem; letter-spacing:0.04em; color:var(--logo-brown); white-space:nowrap; }
+  .cart-link:hover .cart-link-text{ color:var(--accent-deep); }
   .menu-toggle{ display:none; }
   .brand .tagline{ white-space:nowrap; }
   @media (max-width: 860px){
@@ -166,6 +169,8 @@
     .brand .tagline{ font-size:0.72rem; letter-spacing:0.1em; }
     .header-actions{ gap:0.4rem; }
     .icon-btn{ width:36px; height:36px; }
+    .cart-link{ gap:0.4rem; }
+    .cart-link-text{ font-size:0.74rem; letter-spacing:0.02em; }
   }
   @media (max-width: 760px){
     nav.primary{ display:none; }
@@ -343,6 +348,7 @@
   .cart-fields input{ font:inherit; font-size:0.95rem; padding:0.6em 0.8em; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--surface); color:var(--ink); }
   .cart-fields input:focus{ outline:none; border-color:var(--accent); }
   .cart-fields input[aria-invalid="true"]{ border-color:#C2334D; }
+  .cart-fields .optional{ font-weight:600; letter-spacing:0.02em; text-transform:none; color:var(--ink-soft); }
   .cart-error{ min-height:1.2em; font-size:0.82rem; font-weight:700; color:#C2334D; }
   .cart-foot p{ margin:0; font-size:0.8rem; color:var(--ink-soft); text-align:center; }
 
@@ -472,10 +478,7 @@
       <span class="brand-logo" role="img" aria-label="Wild Hearts"></span><span class="tagline" id="brand-tagline">BOLD · UNTAMED · U</span>
     </a>
     <div class="header-actions">
-      <button class="icon-btn" aria-label="Search" title="Search">🔍</button>
-      <button class="icon-btn" aria-label="Account" title="Account">👤</button>
-      <button class="icon-btn" id="cart-btn" aria-label="Cart, 0 items" title="Cart" onclick="openCart()">🛍️<span class="badge" id="cart-count" hidden>0</span></button>
-      <button class="icon-btn menu-toggle" aria-label="Menu" title="Menu" onclick="alert('This is a design preview — the mobile menu would open here.')">☰</button>
+      <button class="cart-link" type="button" onclick="openCart()"><span class="cart-link-text">Shopping Cart</span><span class="icon-btn" id="cart-btn" aria-label="Cart, 0 items">🛍️<span class="badge" id="cart-count" hidden>0</span></span></button>
     </div>
   </div>
 </header>
@@ -746,7 +749,7 @@
       <ul class="footer-contact">
         <li class="fc-name">Wild Hearts</li>
         <li>April Spencer</li>
-        <li><a href="tel:+19255482133">925.548.2133</a></li>
+        <li><a href="tel:+19254875888">925.487.5888</a></li>
         <li><a href="mailto:april@wildhearts.me">april@wildhearts.me</a></li>
         <li>Utah</li>
       </ul>
@@ -781,6 +784,8 @@
       <input id="co-phone" type="tel" autocomplete="tel" required>
       <label for="co-email">Email address</label>
       <input id="co-email" type="email" autocomplete="email" required>
+      <label for="co-team">Team <span class="optional">(optional)</span></label>
+      <input id="co-team" type="text" autocomplete="organization">
       <div class="cart-error" id="cart-error" role="alert"></div>
     </div>
     <button class="btn btn-heart" type="button" id="cart-checkout" onclick="cartCheckout()">Send Order to Wild Hearts</button>
@@ -1290,7 +1295,7 @@
   function openCart(){ document.getElementById('cart').classList.add('open'); document.getElementById('cart').setAttribute('aria-hidden','false'); document.getElementById('cart-overlay').classList.add('open'); }
   function closeCart(){ document.getElementById('cart').classList.remove('open'); document.getElementById('cart').setAttribute('aria-hidden','true'); document.getElementById('cart-overlay').classList.remove('open'); }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCart(); });
-  var CO_FIELDS = ['co-name','co-phone','co-email'];
+  var CO_FIELDS = ['co-name','co-phone','co-email','co-team'];
   try { var saved = JSON.parse(localStorage.getItem('wh-contact') || '{}'); CO_FIELDS.forEach(function(id){ if (saved[id]) document.getElementById(id).value = saved[id]; }); } catch(e){}
   CO_FIELDS.forEach(function(id){ document.getElementById(id).addEventListener('input', function(){ this.removeAttribute('aria-invalid'); document.getElementById('cart-error').textContent = ''; }); });
   function cartCheckout(){
@@ -1298,6 +1303,7 @@
     var name = document.getElementById('co-name').value.trim();
     var phone = document.getElementById('co-phone').value.trim();
     var email = document.getElementById('co-email').value.trim();
+    var team = document.getElementById('co-team').value.trim();
     var bad = [];
     if (!name) bad.push(['co-name','your full name']);
     if (phone.replace(/\D/g,'').length < 10) bad.push(['co-phone','a phone number']);
@@ -1309,9 +1315,9 @@
       document.getElementById(bad[0][0]).focus();
       return;
     }
-    try { localStorage.setItem('wh-contact', JSON.stringify({'co-name':name,'co-phone':phone,'co-email':email})); } catch(e){}
+    try { localStorage.setItem('wh-contact', JSON.stringify({'co-name':name,'co-phone':phone,'co-email':email,'co-team':team})); } catch(e){}
     var lines = cart.map(function(l){ var x = lineInfo(l); return '- ' + l.qty + ' x ' + x.d.name + ' / ' + x.itm.name + ' / ' + x.col.name + ' / ' + l.size + (x.unit == null ? '' : ' (' + money(x.unit) + ' each)'); });
-    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTeam / Organization:\nPersonalization (if any):\n\nThank you!';
+    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTeam: ' + (team || '(none)') + '\nPersonalization (if any):\n\nThank you!';
     window.location.href = 'mailto:april@wildhearts.me?subject=' + encodeURIComponent('Wild Hearts Order') + '&body=' + encodeURIComponent(body);
   }
   renderCart();
