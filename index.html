@@ -301,6 +301,7 @@
   .pd-status{ min-height:1.4em; margin-top:0.7rem; font-weight:700; font-size:0.9rem; color:var(--ink-soft); }
   .pd-status.ok{ color:#3E7F2C; }
 
+  #designs, #choose-item{ scroll-margin-top:90px; }
   /* ---------- cart drawer ---------- */
   .icon-btn .badge[hidden]{ display:none; }
   #page-product{ padding-top:1.5rem; }
@@ -398,6 +399,8 @@
   .footer-grid ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.55rem; }
   .footer-grid a{ text-decoration:none; color:var(--ink-soft); font-size:0.92rem; }
   .footer-grid a:hover{ color:var(--ink); }
+  .footer-contact li{ color:var(--ink-soft); font-size:0.92rem; }
+  .footer-contact .fc-name{ font-weight:800; color:var(--logo-brown); }
   .footer-brand .mark{ display:block; width:72px; height:72px; background-image:var(--logo-img); background-size:contain; background-repeat:no-repeat; background-position:center; margin-bottom:0.9rem; }
   .footer-brand p{ color:var(--ink-soft); font-size:0.9rem; max-width:32ch; }
   .newsletter{ display:flex; gap:0.5rem; margin-top:0.8rem; }
@@ -485,7 +488,7 @@
   </div>
 
   <div class="wrap">
-    <div class="tiles">
+    <div class="tiles" id="designs">
       <button class="tile" data-shop onclick="openProduct('blackice')" aria-label="Shop the Black Ice design"><span class="tile-head"><span class="icon-chip" style="background:var(--blush);"></span><span class="tile-name">Black Ice</span></span><span class="tile-photo photo-blackice" role="img" aria-label="Black Ice hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
       <button class="tile" data-shop onclick="openProduct('diamonds')" aria-label="Shop the Diamond Faded design"><span class="tile-head"><span class="icon-chip" style="background:var(--yellow);"></span><span class="tile-name">Diamond Faded</span></span><span class="tile-photo photo-diamonds" role="img" aria-label="Diamonds rhinestone tee"></span><span class="shop-hint">Shop this design &#8594;</span></button>
       <button class="tile" data-shop onclick="openProduct('jersey')" aria-label="Shop the Comp Design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Comp Design</span></span><span class="tile-photo photo-jersey" role="img" aria-label="Black Diamond Athletics baseball jersey, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
@@ -721,18 +724,18 @@
     <div>
       <h4>Shop</h4>
       <ul>
-        <li><a href="#" onclick="showPage('shop');return false;">Tees &amp; Tanks</a></li>
-        <li><a href="#" onclick="showPage('shop');return false;">Hoodies</a></li>
-        <li><a href="#" onclick="showPage('shop');return false;">Hats</a></li>
-        <li><a href="#" onclick="showPage('shop');return false;">Bows &amp; Accessories</a></li>
+        <li><a href="#designs" onclick="goToSection('designs');return false;">Designs</a></li>
+        <li><a href="#choose-item" onclick="goToSection('choose-item');return false;">Tops</a></li>
       </ul>
     </div>
     <div>
-      <h4>Teams</h4>
-      <ul>
-        <li><a href="#" onclick="showPage('custom');return false;">Custom Team Orders</a></li>
-        <li><a href="#" onclick="showPage('custom');return false;">Bulk Pricing</a></li>
-        <li><a href="#request-form" onclick="showPage('custom');">Request a Proof</a></li>
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li class="fc-name">Wild Hearts</li>
+        <li>April Spencer</li>
+        <li><a href="tel:+19255482133">925.548.2133</a></li>
+        <li><a href="mailto:april@wildhearts.me">april@wildhearts.me</a></li>
+        <li>Utah</li>
       </ul>
     </div>
     <div>
@@ -1299,6 +1302,12 @@
     window.location.href = 'mailto:april@wildhearts.me?subject=' + encodeURIComponent('Wild Hearts Order') + '&body=' + encodeURIComponent(body);
   }
   renderCart();
+
+  function goToSection(id){
+    showPage('home');
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
 </script>
 </body>
 </html>
