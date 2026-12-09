@@ -135,7 +135,8 @@
     backdrop-filter:blur(10px); border-bottom:1px solid var(--border);
   }
   .header-row{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:0.85rem clamp(1.25rem,4vw,2.5rem); max-width:1180px; margin:0 auto; }
-  .brand{ display:flex; align-items:center; gap:0.7rem; text-decoration:none; margin-left:1in; }
+  .brand{ display:flex; align-items:center; gap:0.85rem; text-decoration:none; margin-left:1in; }
+  .brand .brand-logo{ width:44px; height:44px; flex:none; background-image:var(--logo-img); background-size:contain; background-repeat:no-repeat; background-position:center; }
   .brand .tagline{ font-family:'Nunito',sans-serif; font-weight:800; font-size:clamp(0.9rem,1.6vw,1.05rem); letter-spacing:0.14em; text-transform:uppercase; color:var(--logo-brown); }
   nav.primary{ display:flex; align-items:center; gap:0.3rem; }
   nav.primary button.nav-link{
@@ -154,6 +155,18 @@
     width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   }
   .menu-toggle{ display:none; }
+  .brand .tagline{ white-space:nowrap; }
+  @media (max-width: 860px){
+    .brand{ margin-left:0; }
+    .header-actions{ margin-right:0; }
+  }
+  @media (max-width: 480px){
+    .brand{ gap:0.55rem; }
+    .brand .brand-logo{ width:36px; height:36px; }
+    .brand .tagline{ font-size:0.72rem; letter-spacing:0.1em; }
+    .header-actions{ gap:0.4rem; }
+    .icon-btn{ width:36px; height:36px; }
+  }
   @media (max-width: 760px){
     nav.primary{ display:none; }
     .menu-toggle{ display:flex; }
@@ -393,8 +406,9 @@
 
   /* ---------- footer ---------- */
   footer.site{ background:var(--bg-tint); border-top:1px solid var(--border); }
-  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2.4rem; padding:3rem 0 2rem; }
-  @media (max-width:780px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2.4rem; padding-top:3rem; padding-bottom:2rem; }
+  @media (max-width:780px){ .footer-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:520px){ .footer-grid{ grid-template-columns:minmax(0,1fr); gap:1.6rem; } }
   .footer-grid h4{ font-family:'Nunito',sans-serif; font-weight:800; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--logo-brown); margin:0 0 0.9rem; }
   .footer-grid ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.55rem; }
   .footer-grid a{ text-decoration:none; color:var(--ink-soft); font-size:0.92rem; }
@@ -408,7 +422,7 @@
     flex:1; min-width:0; border-radius:999px; border:1px solid var(--border); padding:0.65em 1em; font-family:inherit;
     font-size:0.88rem; background:var(--surface); color:var(--ink);
   }
-  .footer-bottom{ border-top:1px solid var(--border); padding:1.2rem 0; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:0.82rem; color:var(--ink-faint); }
+  .footer-bottom{ border-top:1px solid var(--border); padding-top:1.2rem; padding-bottom:1.2rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:0.82rem; color:var(--ink-faint); }
 
   /* ---------- shop page extras ---------- */
   .shop-head{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
@@ -455,7 +469,7 @@
 <header class="site">
   <div class="header-row">
     <a class="brand" href="#" onclick="showPage('home');return false;">
-      <span class="tagline" id="brand-tagline">BOLD · UNTAMED · U</span>
+      <span class="brand-logo" role="img" aria-label="Wild Hearts"></span><span class="tagline" id="brand-tagline">BOLD · UNTAMED · U</span>
     </a>
     <div class="header-actions">
       <button class="icon-btn" aria-label="Search" title="Search">🔍</button>
@@ -505,8 +519,7 @@
 
   <div class="wrap choose" id="choose-item">
     <div class="choose-head">
-      <p class="eyebrow">Step 1</p>
-      <h2>Choose Your Item</h2>
+      <h2>Choose Your Top</h2>
       <p>Every item comes in Black, Royal Blue or White, sizes S through XXL.</p>
     </div>
     <div class="item-grid">
