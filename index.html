@@ -352,6 +352,8 @@
   .cart-fields input[aria-invalid="true"]{ border-color:#C2334D; }
   .cart-fields .optional{ font-weight:600; letter-spacing:0.02em; text-transform:none; color:var(--ink-soft); }
   .cart-error{ min-height:1.2em; font-size:0.82rem; font-weight:700; color:#C2334D; }
+  .cart-success{ margin:1rem 1.4rem 0; padding:1rem 1.1rem; border-radius:var(--radius-md); background:#EAF6E4; color:#2F5E22; font-size:0.92rem; line-height:1.45; }
+  .cart-success b{ display:block; font-size:1rem; margin-bottom:0.2rem; }
   .cart-foot p{ margin:0; font-size:0.8rem; color:var(--ink-soft); text-align:center; }
 
   /* ---------- section heading ---------- */
@@ -724,6 +726,7 @@
     <h2>Your Cart</h2>
     <button class="cart-close" type="button" aria-label="Close cart" onclick="closeCart()">&#10005;</button>
   </div>
+  <div class="cart-success" id="cart-success" role="status" hidden></div>
   <ul class="cart-list" id="cart-list"></ul>
   <div class="cart-foot">
     <div class="cart-total"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
@@ -739,7 +742,7 @@
       <div class="cart-error" id="cart-error" role="alert"></div>
     </div>
     <button class="btn btn-heart" type="button" id="cart-checkout" onclick="cartCheckout()">Send Order to Wild Hearts</button>
-    <p>This emails your order to April at april@wildhearts.me. She will confirm details and payment.</p>
+    <p>Your order goes straight to April at Wild Hearts. She will contact you to confirm details and payment.</p>
   </div>
 </aside>
 
@@ -1209,6 +1212,7 @@
     var existing = cart.filter(function(l){ return l.key === key; })[0];
     if (existing) existing.qty += pd.qty; else cart.push({ key:key, design:pd.design, item:pd.item, color:pd.color, size:pd.size, qty:pd.qty });
     saveCart(); renderCart();
+    document.getElementById('cart-success').hidden = true;
     setStatus('Added to your cart.', true);
     openCart();
   }
@@ -1247,6 +1251,7 @@
   function openCart(){ document.getElementById('cart').classList.add('open'); document.getElementById('cart').setAttribute('aria-hidden','false'); document.getElementById('cart-overlay').classList.add('open'); }
   function closeCart(){ document.getElementById('cart').classList.remove('open'); document.getElementById('cart').setAttribute('aria-hidden','true'); document.getElementById('cart-overlay').classList.remove('open'); }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCart(); });
+  var FORMSPREE_URL = 'https://formspree.io/f/xaejqpqk';
   var CO_FIELDS = ['co-name','co-phone','co-email','co-team'];
   try { var saved = JSON.parse(localStorage.getItem('wh-contact') || '{}'); CO_FIELDS.forEach(function(id){ if (saved[id]) document.getElementById(id).value = saved[id]; }); } catch(e){}
   CO_FIELDS.forEach(function(id){ document.getElementById(id).addEventListener('input', function(){ this.removeAttribute('aria-invalid'); document.getElementById('cart-error').textContent = ''; }); });
@@ -1269,9 +1274,37 @@
       return;
     }
     try { localStorage.setItem('wh-contact', JSON.stringify({'co-name':name,'co-phone':phone,'co-email':email,'co-team':team})); } catch(e){}
-    var lines = cart.map(function(l){ var x = lineInfo(l); return '- ' + l.qty + ' x ' + x.d.name + ' / ' + x.itm.name + ' / ' + x.col.name + ' / ' + l.size + (x.unit == null ? '' : ' (' + money(x.unit) + ' each)'); });
-    var body = 'Hi April,\n\nI would like to order:\n\n' + lines.join('\n') + '\n\nSubtotal: ' + document.getElementById('cart-subtotal').textContent + '\n\nName: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nTeam: ' + team + '\nPersonalization (if any):\n\nThank you!';
-    window.location.href = 'mailto:april@wildhearts.me?subject=' + encodeURIComponent('Wild Hearts Order') + '&body=' + encodeURIComponent(body);
+    var lines = cart.map(function(l){ var x = lineInfo(l); return l.qty + ' x ' + x.d.name + ' / ' + x.itm.name + ' / ' + x.col.name + ' / ' + l.size + (x.unit == null ? ' (price to be confirmed)' : ' (' + money(x.unit) + ' each)'); });
+    var d = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    var orderNo = 'WH-' + String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+    var subtotal = document.getElementById('cart-subtotal').textContent;
+    var btn = document.getElementById('cart-checkout'), err = document.getElementById('cart-error');
+    btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
+    fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Wild Hearts Order ' + orderNo + ' from ' + name,
+        _replyto: email,
+        order_number: orderNo,
+        name: name, phone: phone, email: email, team: team,
+        items: lines.join('\n'),
+        subtotal: subtotal
+      })
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if (!res.ok) throw new Error((data.errors && data.errors.map(function(e){ return e.message; }).join(', ')) || 'Request failed');
+      });
+    }).then(function(){
+      cart.length = 0; saveCart(); renderCart();
+      var ok = document.getElementById('cart-success');
+      ok.innerHTML = '<b>Thank you, ' + name.replace(/[<>&]/g,'') + '!</b>Your order (' + orderNo + ') was sent to Wild Hearts. April will be in touch soon to confirm details and payment.';
+      ok.hidden = false;
+    }).catch(function(){
+      err.textContent = 'Sorry, your order could not be sent. Please try again, or email april@wildhearts.me.';
+    }).then(function(){
+      btn.textContent = 'Send Order to Wild Hearts'; btn.disabled = !cart.length;
+    });
   }
   renderCart();
 
