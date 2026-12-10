@@ -432,6 +432,9 @@
     flex:1; min-width:0; border-radius:999px; border:1px solid var(--border); padding:0.65em 1em; font-family:inherit;
     font-size:0.88rem; background:var(--surface); color:var(--ink);
   }
+  .newsletter-status{ min-height:1.3em; margin:0.5rem 0 0; font-size:0.85rem; font-weight:700; color:var(--ink-soft); }
+  .newsletter-status.ok{ color:#3E7F2C; }
+  .newsletter-status.err{ color:#C2334D; }
   .footer-bottom{ border-top:1px solid var(--border); padding-top:1.2rem; padding-bottom:1.2rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:0.82rem; color:var(--ink-faint); }
 
   /* ---------- shop page extras ---------- */
@@ -709,10 +712,11 @@
     <div>
       <h4>Stay in the loop</h4>
       <p style="color:var(--ink-soft);font-size:0.9rem;margin:0 0 0.3rem;">New design and product drops, straight to your inbox.</p>
-      <form class="newsletter" onsubmit="event.preventDefault();this.querySelector('input').value='';alert('Thanks for subscribing! (design preview — not yet connected)');">
-        <input type="email" placeholder="you@email.com" required aria-label="Email for newsletter">
+      <form class="newsletter" id="newsletter-form" novalidate onsubmit="event.preventDefault();newsletterSignup(this);">
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email for newsletter" autocomplete="email">
         <button class="btn btn-join" type="submit" style="padding:0.65em 1.2em;">Join</button>
       </form>
+      <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -1312,6 +1316,25 @@
     showPage('home');
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function newsletterSignup(form){
+    var input = form.querySelector('input[type="email"]'), btn = form.querySelector('button'), st = document.getElementById('newsletter-status');
+    var email = input.value.trim();
+    st.className = 'newsletter-status';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ st.textContent = 'Please enter a valid email address.'; st.className = 'newsletter-status err'; input.focus(); return; }
+    btn.disabled = true; btn.textContent = '…'; st.textContent = '';
+    fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: 'Wild Hearts newsletter sign-up: ' + email, _replyto: email, type: 'Newsletter sign-up', email: email })
+    }).then(function(res){
+      if (!res.ok) throw new Error('failed');
+      input.value = '';
+      st.textContent = "You're on the list. We'll let you know when new designs drop."; st.className = 'newsletter-status ok';
+    }).catch(function(){
+      st.textContent = 'Sorry, that didn\'t go through. Please try again.'; st.className = 'newsletter-status err';
+    }).then(function(){ btn.disabled = false; btn.textContent = 'Join'; });
   }
 </script>
 </body>
