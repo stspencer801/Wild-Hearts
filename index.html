@@ -292,6 +292,7 @@
   @media (max-width:860px){ .pd{ grid-template-columns:1fr; } }
   .pd-media{ background:#fff; border:2px solid var(--border); border-radius:var(--radius-lg); padding:1rem; position:sticky; top:90px; }
   @media (max-width:860px){ .pd-media{ position:static; } }
+  .pd-desc strong{ font-weight:800; color:var(--logo-brown); }
   .pd-desc{ margin:1rem 0.4rem 0.3rem; font-size:0.98rem; line-height:1.6; color:var(--ink); }
   .pd-media img{ width:100%; height:auto; border-radius:var(--radius-md); }
   .pd-info h1{ font-family:'Brushwell','Caveat Brush',cursive; font-weight:400; font-size:clamp(2.8rem,5vw,3.8rem); line-height:1.1; margin:0.2rem 0 0.4rem; }
@@ -1189,7 +1190,9 @@
     var img = document.getElementById('pd-img');
     img.src = PRODUCT_IMAGES[d.img].src; img.alt = PRODUCT_IMAGES[d.img].alt;
     document.getElementById('pd-name').textContent = d.name;
-    var desc = document.getElementById('pd-desc'); desc.textContent = d.desc || ''; desc.hidden = !d.desc;
+    var desc = document.getElementById('pd-desc'); desc.hidden = !d.desc;
+    var esc = function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    desc.innerHTML = d.desc ? esc(d.desc).split(esc(d.name)).join('<strong>' + esc(d.name) + '</strong>') : '';
     pdColors();
     var it = document.getElementById('pd-items');
     it.innerHTML = SHOP_ITEMS.filter(function(x){ return x.id in d.prices; }).map(function(x){ return '<button type="button" class="pd-item" data-v="'+x.id+'" aria-pressed="false"><img src="'+itemImg(x.card)+'" alt="">'+x.name+'</button>'; }).join('');
