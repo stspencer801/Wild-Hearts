@@ -315,8 +315,9 @@
   .pd-size:hover{ border-color:var(--heart-pink); }
   .pd-size[aria-pressed="true"]{ background:var(--logo-brown); border-color:var(--logo-brown); color:#fff; }
   .pd-sizes.has-youth{ flex-direction:column; align-items:flex-start; gap:0.7rem; }
+  .pd-sizes > .pd-size-row:only-child{ flex-direction:column; align-items:flex-start; gap:0.55rem; }
   .pd-size-row{ display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap; }
-  .pd-size-group{ width:3.6rem; font-weight:800; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
+  .pd-size-group{ min-width:3.6rem; font-weight:800; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
   .pd-size-btns{ display:flex; flex-wrap:wrap; gap:0.5rem; }
   .pd-note{ font-size:0.82rem; color:var(--ink-soft); margin:0.5rem 0 0; }
   .pd-buy{ display:flex; align-items:center; gap:0.8rem; margin-top:1.8rem; flex-wrap:wrap; }
@@ -1234,16 +1235,16 @@
     var ysizes = !d.youth ? null : (pd.item ? YOUTH_ITEMS[pd.item] : YOUTH_SIZES);
     var youth = !!ysizes;
     var btn = function(v, label){ return '<button type="button" class="pd-size" data-v="'+v+'" aria-pressed="false">'+label+'</button>'; };
-    if (youth){
-      s.innerHTML = '<div class="pd-size-row"><span class="pd-size-group">Adult</span><div class="pd-size-btns">' + SHOP_SIZES.map(function(x){ return btn(x, x); }).join('') + '</div></div>'
-        + '<div class="pd-size-row"><span class="pd-size-group">Youth</span><div class="pd-size-btns">' + ysizes.map(function(x){ return btn('Youth '+x, x); }).join('') + '</div></div>';
-    } else {
-      s.innerHTML = SHOP_SIZES.map(function(x){ return btn(x, x); }).join('');
-    }
+    var adultRow = function(label){ return '<div class="pd-size-row"><span class="pd-size-group">' + label + '</span><div class="pd-size-btns">' + SHOP_SIZES.map(function(x){ return btn(x, x); }).join('') + '</div></div>'; };
+    var youthRow = function(label){ return '<div class="pd-size-row"><span class="pd-size-group">' + label + '</span><div class="pd-size-btns">' + ysizes.map(function(x){ return btn('Youth '+x, x); }).join('') + '</div></div>'; };
+    var adult = !d.youthOnly;
+    if (youth && adult) s.innerHTML = adultRow('Adult') + youthRow('Youth');
+    else if (youth) s.innerHTML = youthRow('Youth Sizes');
+    else s.innerHTML = adultRow('Adult Sizes');
     s.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ pd.size = b.getAttribute('data-v'); setPressed(s, pd.size); pdRefresh(); }; });
     if (pd.size && !s.querySelector('button[data-v="'+pd.size+'"]')) pd.size = null;
     setPressed(s, pd.size);
-    s.classList.toggle('has-youth', !!youth);
+    s.classList.toggle('has-youth', !!(youth && adult));
   }
   // Some items only come in certain colors.
   var ITEM_COLORS = { bomber: ['black'] };
