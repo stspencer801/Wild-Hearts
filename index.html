@@ -1127,8 +1127,8 @@
   /* ============ PRODUCT PAGE + CART ============ */
   var SHOP_DESIGNS = {
     blackice: { name: 'Black Ice', img: 'blackice',
-      youth: true,   // Youth XS-XL on every item except the Bomber Jacket
-      youthPrices: { short: null, long: null, sweat: null, hoodie: null, zip: null, jersey: null },   // youth prices, null = not set yet
+      youth: true,   // Youth sizes on Short Sleeve T, Sweatshirt, Hoodie, Sports Jersey (no XS)
+      youthPrices: { short: null, sweat: null, hoodie: null, jersey: null },   // youth prices, null = not set yet
       desc: 'The Black Ice design is a combination of crystals and red, silver and blue metallic letters and graphics.',
       colors: ['black','white'],   // Black and White only
       // Prices per item. null = not set yet.
@@ -1150,26 +1150,26 @@
       // Not offered on the Zip Up Hoodie or Sports Jersey.
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75 } },
     doubleblack: { name: 'Double Black', img: 'doubleblack',
-      youth: true,   // Youth XS-XL on every item except the Bomber Jacket
-      youthPrices: { short: null, long: null, sweat: null, hoodie: null, zip: null, jersey: null },   // youth prices, null = not set yet
+      youth: true,   // Youth sizes on Short Sleeve T, Sweatshirt, Hoodie, Sports Jersey (no XS)
+      youthPrices: { short: null, sweat: null, hoodie: null, jersey: null },   // youth prices, null = not set yet
       desc: 'The Double Black design is a combination of crystals and green glitter letters and graphics.',
       colors: ['black','white'],   // Black and White only
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 55, bomber: 85 } },
     ladylux: { name: 'Lady Lux', img: 'ladylux',
-      youth: true,   // Youth XS-XL on every item except the Bomber Jacket
-      youthPrices: { short: null, long: null, sweat: null, hoodie: null, zip: null, jersey: null },   // youth prices, null = not set yet
+      youth: true,   // Youth sizes on Short Sleeve T, Sweatshirt, Hoodie, Sports Jersey (no XS)
+      youthPrices: { short: null, sweat: null, hoodie: null, jersey: null },   // youth prices, null = not set yet
       desc: 'The Lady Lux design is a combination of crystals and hot pink glitter letters and graphics.',
       colors: ['black','white'],   // Black and White only
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 55, bomber: 85 } },
     triplethreat: { name: 'Triple Threat', img: 'triplethreat',
-      youth: true,   // Youth XS-XL on every item except the Bomber Jacket
-      youthPrices: { short: null, long: null, sweat: null, hoodie: null, zip: null, jersey: null },   // youth prices, null = not set yet
+      youth: true,   // Youth sizes on Short Sleeve T, Sweatshirt, Hoodie, Sports Jersey (no XS)
+      youthPrices: { short: null, sweat: null, hoodie: null, jersey: null },   // youth prices, null = not set yet
       desc: 'The Triple Threat design is a combination of crystals and teal glitter letters and graphics.',
       colors: ['black','white'],   // Black and White only
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 55, bomber: 85 } },
     whiteout: { name: 'White Out', img: 'whiteout',
-      youth: true,   // Youth XS-XL on every item except the Bomber Jacket
-      youthPrices: { short: null, long: null, sweat: null, hoodie: null, zip: null, jersey: null },   // youth prices, null = not set yet
+      youth: true,   // Youth sizes on Short Sleeve T, Sweatshirt, Hoodie, Sports Jersey (no XS)
+      youthPrices: { short: null, sweat: null, hoodie: null, jersey: null },   // youth prices, null = not set yet
       desc: 'The White Out design is a combination of crystals and purple glitter letters and graphics.',
       colors: ['black','white'],   // Black and White only
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 55, bomber: 85 } },
@@ -1227,14 +1227,16 @@
   }
   // Youth sizes: offered on designs with youth: true, on every item except these.
   var YOUTH_SIZES = ['XS','S','M','L','XL'];
-  var NO_YOUTH_ITEMS = ['bomber'];
+  // Youth sizes are offered only on these items, with these sizes.
+  var YOUTH_ITEMS = { short: YOUTH_SIZES, sweat: YOUTH_SIZES, hoodie: YOUTH_SIZES, jersey: ['S','M','L','XL'] };
   function pdSizes(){
     var d = SHOP_DESIGNS[pd.design], s = document.getElementById('pd-sizes');
-    var youth = d.youth && !(pd.item && NO_YOUTH_ITEMS.indexOf(pd.item) !== -1);
+    var ysizes = !d.youth ? null : (pd.item ? YOUTH_ITEMS[pd.item] : YOUTH_SIZES);
+    var youth = !!ysizes;
     var btn = function(v, label){ return '<button type="button" class="pd-size" data-v="'+v+'" aria-pressed="false">'+label+'</button>'; };
     if (youth){
       s.innerHTML = '<div class="pd-size-row"><span class="pd-size-group">Adult</span><div class="pd-size-btns">' + SHOP_SIZES.map(function(x){ return btn(x, x); }).join('') + '</div></div>'
-        + '<div class="pd-size-row"><span class="pd-size-group">Youth</span><div class="pd-size-btns">' + YOUTH_SIZES.map(function(x){ return btn('Youth '+x, x); }).join('') + '</div></div>';
+        + '<div class="pd-size-row"><span class="pd-size-group">Youth</span><div class="pd-size-btns">' + ysizes.map(function(x){ return btn('Youth '+x, x); }).join('') + '</div></div>';
     } else {
       s.innerHTML = SHOP_SIZES.map(function(x){ return btn(x, x); }).join('');
     }
