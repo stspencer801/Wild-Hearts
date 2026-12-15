@@ -292,6 +292,7 @@
   @media (max-width:860px){ .pd{ grid-template-columns:1fr; } }
   .pd-media{ background:#fff; border:2px solid var(--border); border-radius:var(--radius-lg); padding:1rem; position:sticky; top:90px; }
   @media (max-width:860px){ .pd-media{ position:static; } }
+  .pd-desc{ margin:1rem 0.4rem 0.3rem; font-size:0.98rem; line-height:1.6; color:var(--ink); }
   .pd-media img{ width:100%; height:auto; border-radius:var(--radius-md); }
   .pd-info h1{ font-family:'Brushwell','Caveat Brush',cursive; font-weight:400; font-size:clamp(2.8rem,5vw,3.8rem); line-height:1.1; margin:0.2rem 0 0.4rem; }
   .pd-price{ font-weight:900; font-size:1.5rem; color:var(--logo-brown); font-variant-numeric:tabular-nums; }
@@ -537,6 +538,7 @@
     <div class="pd">
       <div class="pd-media">
         <img id="pd-img" src="" alt="">
+        <p class="pd-desc" id="pd-desc" hidden></p>
       </div>
       <div class="pd-info">
         <p class="eyebrow">Black Diamond Apparel</p>
@@ -1126,6 +1128,7 @@
       // Not offered on the Zip Up Hoodie or Sports Jersey.
       prices: { short: 45, long: 50, sweat: 60, hoodie: 70 } },
     jersey: { name: 'Comp Design', img: 'jersey',
+      desc: 'The Comp Design is a solid crystal design on the front and back with team personalization on the sleeve. The personalization is outlined in crystal with glitter lettering in various colors depending upon your team.',
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 60, bomber: 85 } },
     bda: { name: 'BDA', img: 'bda',
       // Not offered on the Zip Up Hoodie or Sports Jersey.
@@ -1185,6 +1188,7 @@
     var img = document.getElementById('pd-img');
     img.src = PRODUCT_IMAGES[d.img].src; img.alt = PRODUCT_IMAGES[d.img].alt;
     document.getElementById('pd-name').textContent = d.name;
+    var desc = document.getElementById('pd-desc'); desc.textContent = d.desc || ''; desc.hidden = !d.desc;
     pdColors();
     var it = document.getElementById('pd-items');
     it.innerHTML = SHOP_ITEMS.filter(function(x){ return x.id in d.prices; }).map(function(x){ return '<button type="button" class="pd-item" data-v="'+x.id+'" aria-pressed="false"><img src="'+itemImg(x.card)+'" alt="">'+x.name+'</button>'; }).join('');
