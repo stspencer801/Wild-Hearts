@@ -1133,6 +1133,7 @@
       desc: 'The Comp Design is an all crystal design on the front and back with team personalization on the sleeve. The personalization is outlined in crystal with glitter lettering in various colors depending upon your team.',
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75, zip: 80, jersey: 60, bomber: 85 } },
     bda: { name: 'BDA', img: 'bda',
+      desc: 'The BDA design is a combination of large solid blue crystal BDA letters and white glitter letters and circles.',
       // Not offered on the Zip Up Hoodie or Sports Jersey.
       prices: { short: 50, long: 55, sweat: 65, hoodie: 75 } },
     blackice2: { name: 'Black Ice 2', img: 'blackice2',
@@ -1192,7 +1193,7 @@
     document.getElementById('pd-name').textContent = d.name;
     var desc = document.getElementById('pd-desc'); desc.hidden = !d.desc;
     var esc = function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
-    desc.innerHTML = d.desc ? esc(d.desc).split(esc(d.name)).join('<strong>' + esc(d.name) + '</strong>') : '';
+    desc.innerHTML = d.desc ? esc(d.desc).replace(esc(d.name), '<strong>' + esc(d.name) + '</strong>') : '';
     pdColors();
     var it = document.getElementById('pd-items');
     it.innerHTML = SHOP_ITEMS.filter(function(x){ return x.id in d.prices; }).map(function(x){ return '<button type="button" class="pd-item" data-v="'+x.id+'" aria-pressed="false"><img src="'+itemImg(x.card)+'" alt="">'+x.name+'</button>'; }).join('');
