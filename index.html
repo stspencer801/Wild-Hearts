@@ -242,9 +242,9 @@
   .tile .tile-photo.photo-ladylux{ background-image:var(--product-ladylux-thumb); background-size:auto 100%; background-position:center; }
   .tile .tile-photo.photo-triplethreat{ background-image:var(--product-triplethreat-thumb); background-size:auto 100%; background-position:center; }
   .tile .tile-photo.photo-whiteout{ background-image:var(--product-whiteout-thumb); background-size:auto 100%; background-position:center; }
-  .tile .tile-photo.photo-compblack{ background-image:var(--product-compblack-thumb); background-size:auto 100%; background-position:center; }
+  .tile .tile-photo.photo-compblack{ background-image:var(--product-compblack-thumb); background-size:contain; background-position:center; }
   .tile .tile-photo.photo-blackicesilver{ background-image:var(--product-blackicesilver-thumb); background-size:auto 100%; background-position:center; }
-  .tile .tile-photo.photo-jersey{ background-image:var(--product-jersey-thumb); background-size:auto 100%; background-position:center; }
+  .tile .tile-photo.photo-jersey{ background-image:var(--product-jersey-thumb); background-size:contain; background-position:center; }
 
   /* ---------- product lightbox ---------- */
   .lightbox-overlay{
@@ -494,6 +494,33 @@
   .co-card .cap{ padding:0.9rem 1rem 1.1rem; }
   .co-card .cap b{ display:block; font-size:0.92rem; color:var(--logo-brown); }
   .co-card .cap span{ font-size:0.78rem; color:var(--ink-soft); }
+
+  /* ---------- phone tune-up ---------- */
+  @media (max-width:600px){
+    input, select, textarea{ font-size:16px !important; }
+    .tiles{ gap:0.6rem; margin:0 -0.6rem; }
+    .tiles .tile{ flex-basis:calc((100% - 0.6rem) / 2); padding:0.85rem 0.3rem 0.95rem; gap:0.5rem; align-items:center; text-align:center; min-height:0; }
+    .tiles .tile .tile-photo{ flex:none; height:185px; background-size:contain !important; background-position:center !important; }
+    .tile-head{ gap:0.4rem; }
+    .tile .icon-chip{ width:12px; height:12px; flex:none; }
+    .tile .tile-name{ font-size:0.98rem; line-height:1.2; }
+    .tile .shop-hint{ font-size:0.64rem; letter-spacing:0.05em; white-space:nowrap; }
+    .tiles .tile .tile-photo.photo-jersey, .tiles .tile .tile-photo.photo-blackicesilver, .tiles .tile .tile-photo.photo-compblack{ background-size:contain !important; background-position:center !important; }
+    .hero-logo-wrap{ margin-bottom:0.6rem; }
+    .hero h1{ font-size:clamp(2.6rem,11vw,3.4rem); line-height:1.2; margin:0.2rem 0 1rem; }
+    .footer-grid a{ display:inline-block; padding:0.4rem 0; }
+    .cart-line .qty button{ width:40px; height:40px; }
+    .cart-remove{ padding:0.5rem 0.25rem; }
+    .pd-back{ padding:0.6rem 0; }
+  }
+  @media (max-width:400px){
+    .header-row{ gap:0.5rem; }
+    .brand .tagline{ font-size:0.64rem; letter-spacing:0.06em; }
+    .cart-link-text{ font-size:0.7rem; }
+  }
+  @media (max-width:350px){
+    .brand .tagline{ display:none; }
+  }
 </style>
 
 <header class="site">
@@ -533,12 +560,12 @@
       <button class="tile" data-shop onclick="openProduct('jersey')" aria-label="Shop the Comp Design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Comp Design</span></span><span class="tile-photo photo-jersey" role="img" aria-label="Black Diamond Athletics baseball jersey, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
       <button class="tile" data-shop onclick="openProduct('diamonds')" aria-label="Shop the Diamond Faded design"><span class="tile-head"><span class="icon-chip" style="background:var(--blush);"></span><span class="tile-name">Diamond Faded</span></span><span class="tile-photo photo-diamonds" role="img" aria-label="Diamond Faded rhinestone hoodie"></span><span class="shop-hint">Shop this design &#8594;</span></button>
       <button class="tile" data-shop onclick="openProduct('bda')" aria-label="Shop the BDA design"><span class="tile-head"><span class="icon-chip" style="background:var(--yellow);"></span><span class="tile-name">BDA</span></span><span class="tile-photo photo-bda" role="img" aria-label="BDA Black Diamond Athletics rhinestone sweatshirt"></span><span class="shop-hint">Shop this design &#8594;</span></button>
-      <button class="tile" data-shop onclick="openProduct('doubleblack')" aria-label="Shop the Double Black design"><span class="tile-head"><span class="icon-chip" style="background:var(--peach);"></span><span class="tile-name">Double Black</span></span><span class="tile-photo photo-doubleblack" role="img" aria-label="Double Black alien rhinestone hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in youth sizes</span></button>
-      <button class="tile" data-shop onclick="openProduct('ladylux')" aria-label="Shop the Lady Lux design"><span class="tile-head"><span class="icon-chip" style="background:var(--orchid);"></span><span class="tile-name">Lady Lux</span></span><span class="tile-photo photo-ladylux" role="img" aria-label="Lady Lux pink rhinestone hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in youth sizes</span></button>
-      <button class="tile" data-shop onclick="openProduct('triplethreat')" aria-label="Shop the Triple Threat design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Triple Threat</span></span><span class="tile-photo photo-triplethreat" role="img" aria-label="Triple Threat teal rhinestone sweatshirt, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in youth sizes</span></button>
-      <button class="tile" data-shop onclick="openProduct('whiteout')" aria-label="Shop the White Out design"><span class="tile-head"><span class="icon-chip" style="background:var(--orchid);"></span><span class="tile-name">White Out</span></span><span class="tile-photo photo-whiteout" role="img" aria-label="White Out purple rhinestone sweatshirt, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in youth sizes</span></button>
+      <button class="tile" data-shop onclick="openProduct('doubleblack')" aria-label="Shop the Double Black design"><span class="tile-head"><span class="icon-chip" style="background:var(--peach);"></span><span class="tile-name">Double Black</span></span><span class="tile-photo photo-doubleblack" role="img" aria-label="Double Black alien rhinestone hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in <span style="white-space:nowrap">youth sizes</span></span></button>
+      <button class="tile" data-shop onclick="openProduct('ladylux')" aria-label="Shop the Lady Lux design"><span class="tile-head"><span class="icon-chip" style="background:var(--orchid);"></span><span class="tile-name">Lady Lux</span></span><span class="tile-photo photo-ladylux" role="img" aria-label="Lady Lux pink rhinestone hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in <span style="white-space:nowrap">youth sizes</span></span></button>
+      <button class="tile" data-shop onclick="openProduct('triplethreat')" aria-label="Shop the Triple Threat design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Triple Threat</span></span><span class="tile-photo photo-triplethreat" role="img" aria-label="Triple Threat teal rhinestone sweatshirt, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in <span style="white-space:nowrap">youth sizes</span></span></button>
+      <button class="tile" data-shop onclick="openProduct('whiteout')" aria-label="Shop the White Out design"><span class="tile-head"><span class="icon-chip" style="background:var(--orchid);"></span><span class="tile-name">White Out</span></span><span class="tile-photo photo-whiteout" role="img" aria-label="White Out purple rhinestone sweatshirt, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in <span style="white-space:nowrap">youth sizes</span></span></button>
       <button class="tile" data-shop onclick="openProduct('blackicesilver')" aria-label="Shop the Black Ice Silver design"><span class="tile-head"><span class="icon-chip" style="background:var(--blush);"></span><span class="tile-name">Black Ice Silver</span></span><span class="tile-photo photo-blackicesilver" role="img" aria-label="Black Ice Silver rhinestone hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
-      <button class="tile" data-shop onclick="openProduct('blackice')" aria-label="Shop the Black Ice design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Black Ice</span></span><span class="tile-photo photo-blackice" role="img" aria-label="Black Ice hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in youth sizes</span></button>
+      <button class="tile" data-shop onclick="openProduct('blackice')" aria-label="Shop the Black Ice design"><span class="tile-head"><span class="icon-chip" style="background:var(--aqua);"></span><span class="tile-name">Black Ice</span></span><span class="tile-photo photo-blackice" role="img" aria-label="Black Ice hoodie, front and back"></span><span class="shop-hint">Shop this design &#8594;</span><span class="youth-pill">Also available in <span style="white-space:nowrap">youth sizes</span></span></button>
       <button class="tile" data-shop onclick="openProduct('blackice2')" aria-label="Shop the Black Ice 2 design"><span class="tile-head"><span class="icon-chip" style="background:var(--peach);"></span><span class="tile-name">Black Ice 2</span></span><span class="tile-photo photo-blackice2" role="img" aria-label="Black Ice 2 rhinestone sweatshirt"></span><span class="shop-hint">Shop this design &#8594;</span></button>
       <button class="tile" data-shop onclick="openProduct('compblack')" aria-label="Shop the Comp Design Black"><span class="tile-head"><span class="icon-chip" style="background:var(--yellow);"></span><span class="tile-name">Comp Design Black</span></span><span class="tile-photo photo-compblack" role="img" aria-label="Comp Design Black rhinestone sweatshirt, front and back"></span><span class="shop-hint">Shop this design &#8594;</span></button>
     </div>
