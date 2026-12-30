@@ -345,6 +345,14 @@
   .cart-overlay.open{ opacity:1; pointer-events:auto; }
   .cart{ position:fixed; top:0; right:0; bottom:0; width:min(420px,100%); background:var(--bg); z-index:91; display:flex; flex-direction:column; transform:translateX(100%); visibility:hidden; transition:transform 0.25s ease, visibility 0s linear 0.25s; }
   .cart.open{ transform:none; visibility:visible; transition:transform 0.25s ease; box-shadow:-20px 0 40px -20px rgba(0,0,0,0.3); }
+  /* short screens (phones held sideways): let the whole cart scroll */
+  @media (max-height:640px){
+    .cart{ overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+    .cart .cart-list{ flex:none; overflow:visible; }
+    .cart .cart-head, .cart .cart-foot{ flex:none; }
+    .cart-head{ padding:0.7rem 1.4rem !important; }
+    .cart-head h2{ font-size:1.8rem; }
+  }
   .cart-head{ display:flex; align-items:center; justify-content:space-between; padding:1.2rem 1.4rem; border-bottom:1px solid var(--border); }
   .cart-head h2{ font-family:'Brushwell','Caveat Brush',cursive; font-size:2.2rem; line-height:1; }
   .cart-close{ width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:var(--surface); font-size:1rem; cursor:pointer; color:var(--logo-brown); }
